@@ -2,56 +2,59 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Consulta;
 use App\Models\Medico;
 use Illuminate\Http\Request;
 
 class MedicoController extends Controller {
-    /**
-     * Display a listing of the resource.
-     */
     public function index(){
-        //
+        $medicos = Medico::all();
+
+        return view("medico.index",compact("medicos"));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
     public function create(){
-        //
+        return view("medico.create");
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request){
-        //
+        Medico::create([
+            'nome' => $request->nome, 
+            'especialidade' => $request->especialidade, 
+            'crm' => $request->crm,
+        ]);
+
+        return redirect()->route('home.medico')->with("success","");
     }
 
-    /**
-     * Display the specified resource.
-     */
     public function show(Medico $medico){
         //
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
     public function edit(Medico $medico){
-        //
+        return view("medico.edit", compact("medico"));
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
     public function update(Request $request, Medico $medico){
-        //
+        $medico->update([
+            "nome" => $request->nome,
+            "especialidade" => $request->especialidade,
+            "crm"=> $request->crm
+        ]);
+
+        return redirect()->route("home.medico")->with("success","");
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
     public function destroy(Medico $medico){
-        //
+        $hasConsultas = Consulta::where("medico", $medico->id)
+            ->get();
+
+        if($hasConsultas->count() > 0){
+            return redirect()->route("home.medico")->with("error","Médico possui consultas ativas");
+        }
+
+        Medico::findOrFail($medico->id)->delete();
+
+        return redirect()->route("home.medico")->with("success","");
     }
 }

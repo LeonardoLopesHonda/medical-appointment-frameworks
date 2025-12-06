@@ -15,11 +15,11 @@ return new class extends Migration
     {
         Schema::create('consultas', function (Blueprint $table) {
             $table->id();
-            $table->foreignIdFor(Paciente::class)->constrained()->cascadeOnDelete();
-            $table->foreignIdFor(Medico::class)->constrained()->cascadeOnDelete();
+            $table->foreignId('paciente')->constrained()->cascadeOnDelete();
+            $table->foreignId('medico')->constrained()->cascadeOnDelete();
             $table->date("data_consulta");
             $table->time("horario");
-            $table->enum("status", ["pendente", "finalizado", "cancelado"]);
+            $table->enum("status", ["agendada", "finalizada", "cancelada"])->default("agendada");
             $table->timestamps();
         });
     }

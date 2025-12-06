@@ -1,6 +1,7 @@
 <div>
-    <form action="{{ route('store.paciente') }}">
+    <form action="{{ route('store.paciente') }}" method="POST">
         @csrf
+        @method("POST")
         <div>
             <label for="nome">Nome</label>
             <input name="nome" id="nome" type="text">
