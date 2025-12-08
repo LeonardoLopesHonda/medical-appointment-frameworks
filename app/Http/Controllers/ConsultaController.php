@@ -33,7 +33,7 @@ class ConsultaController extends Controller {
             ->where("horario", $request->horario)
             ->get();
             
-        if($request->data_consulta < $currentDate && $request->horario < $currentTime){
+        if($request->data_consulta < $currentDate && ($request->data_consulta < $currentDate || $request->horario < $currentTime)){
             return redirect()->back()->with("error","O horário agendado é no passado, não podi");
         }
 
